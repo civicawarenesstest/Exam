@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Civic Awareness Test 2027 — Free All India Test</title>
+<meta name="description" content="Civic Awareness Test 2027 — a free all-India online test on the Constitution, Fundamental Rights and Duties, governance and civic awareness for school and college students.">
+<link rel="icon" href="logo_monogram.png">
+<style>
+  :root{
+    --navy:#0d3b7a; --navy-d:#082a58; --teal:#009e91; --teal-d:#007f75;
+    --ink:#12161e; --muted:#5c6472; --line:#e2e5ea; --soft:#f6f8fa;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+       color:var(--ink);background:#fff;line-height:1.65;-webkit-font-smoothing:antialiased}
+  a{color:var(--navy);text-decoration:none}
+  .wrap{max-width:1000px;margin:0 auto;padding:0 20px}
+
+  header{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid var(--line)}
+  .bar{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:10px 0}
+  .brand{display:flex;align-items:center;gap:12px}
+  .brand img{width:46px;height:46px;display:block}
+  .brand .t1{font-weight:800;font-size:16px;line-height:1.15;letter-spacing:-.01em}
+  .brand .t2{font-size:11.5px;color:var(--teal);font-weight:800;letter-spacing:.09em}
+  nav{display:flex;gap:16px;font-size:14px;font-weight:600;flex-wrap:wrap}
+  nav a{color:var(--muted)}
+  nav a:hover{color:var(--navy)}
+  @media(max-width:860px){nav{display:none}}
+
+  .hero{background:linear-gradient(150deg,#08203f 0%,#0d3b7a 100%);color:#fff;padding:56px 0 46px}
+  .tag{display:inline-block;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.24);
+       font-size:11.5px;font-weight:700;letter-spacing:.09em;padding:5px 13px;border-radius:99px}
+  h1{font-size:40px;line-height:1.14;margin:18px 0 12px;letter-spacing:-.022em}
+  .lead{color:#c5d2e2;font-size:16.5px;max-width:670px;margin:0 0 26px}
+  .cta{display:inline-block;background:var(--teal);color:#fff;font-weight:700;padding:14px 30px;
+       border-radius:9px;font-size:15.5px}
+  .cta:hover{background:var(--teal-d)}
+  .meta{display:flex;gap:30px;flex-wrap:wrap;margin-top:28px;font-size:13px;color:#93a6bd}
+  .meta b{display:block;color:#fff;font-size:17px;font-weight:800;margin-bottom:1px}
+  @media(max-width:640px){h1{font-size:29px}}
+
+  section{padding:48px 0;border-bottom:1px solid var(--line)}
+  section.alt{background:var(--soft)}
+  h2{font-size:23px;margin:0 0 6px;letter-spacing:-.012em}
+  .sub{color:var(--muted);margin:0 0 22px;font-size:15px}
+
+  table{width:100%;border-collapse:collapse;font-size:14.5px}
+  th,td{text-align:left;padding:11px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:700}
+  .pill{display:inline-block;font-size:11.5px;font-weight:700;padding:3px 10px;border-radius:99px;
+        background:#e7f5f3;color:var(--teal-d);white-space:nowrap}
+  .pill.soon{background:#fdf0e6;color:#96560f}
+  .pill.live{background:#e8eefa;color:var(--navy)}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:14px}
+  .card{border:1px solid var(--line);border-radius:11px;padding:18px;background:#fff}
+  .card b{display:block;margin-bottom:3px;font-size:15px}
+  .card span{color:var(--muted);font-size:13.5px}
+
+  form{background:#fff;border:1px solid var(--line);border-radius:12px;padding:24px}
+  .field{margin-bottom:16px}
+  label{display:block;font-size:13.5px;font-weight:700;margin-bottom:6px}
+  label .req{color:#b3262f}
+  input,select,textarea{width:100%;padding:11px 12px;border:1px solid #ccd2db;border-radius:8px;
+        font-size:15px;font-family:inherit;background:#fff;color:var(--ink)}
+  input:focus,select:focus,textarea:focus{outline:2px solid #bfe3df;border-color:var(--teal)}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:620px){.row{grid-template-columns:1fr}}
+  button{background:var(--navy);color:#fff;border:0;padding:13px 30px;border-radius:9px;
+         font-size:15.5px;font-weight:700;cursor:pointer;font-family:inherit}
+  button:hover{background:var(--navy-d)}
+  .hint{font-size:12.5px;color:var(--muted);margin-top:9px}
+
+  .result-box{background:#fff;border:1px solid var(--line);border-radius:12px;padding:22px}
+  #resultOut{margin-top:16px;font-size:15px}
+  .ok{color:var(--teal-d);font-weight:800}
+  .no{color:#b3262f;font-weight:700}
+
+  footer{padding:34px 0 50px;color:var(--muted);font-size:13px;background:var(--soft)}
+  footer .note{max-width:700px;margin-bottom:10px}
+  .fbrand{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+  .fbrand img{width:34px;height:34px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <div class="brand">
+      <img src="logo_monogram.png" alt="Civic Awareness Test logo">
+      <div>
+        <div class="t1">CIVIC AWARENESS TEST</div>
+        <div class="t2">2027</div>
+      </div>
+    </div>
+    <nav>
+      <a href="#notification">Notification</a>
+      <a href="#syllabus">Syllabus</a>
+      <a href="#apply">Apply</a>
+      <a href="#admit">Admit Card</a>
+      <a href="#results">Results</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <span class="tag">FREE &middot; NO FEE &middot; OPEN TO SCHOOL &amp; COLLEGE STUDENTS</span>
+    <h1>Civic Awareness Test 2027</h1>
+    <p class="lead">A free all-India online test on the Constitution of India, Fundamental Rights and Duties, governance, civic awareness and current affairs. Apply online, download your admit card, and appear from home.</p>
+    <a class="cta" href="#apply">Apply Online</a>
+    <div class="meta">
+      <div><b>11 Dec 2026</b>Application opens</div>
+      <div><b>21 Dec 2026</b>Last date to apply</div>
+      <div><b>7 Jan 2027</b>Exam, 2:00 &ndash; 4:00 PM</div>
+      <div><b>130</b>Questions</div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ NOTIFICATION ============ -->
+<section id="notification">
+  <div class="wrap">
+    <h2>Notification &amp; Circulars</h2>
+    <p class="sub">All notices are published on this page. Please check it before applying and again before the exam.</p>
+    <table>
+      <tr><th>Date</th><th>Notice</th><th>Status</th></tr>
+      <tr>
+        <td>02 Dec 2026</td>
+        <td><b>Notification No. 01/2026</b> &mdash; Civic Awareness Test 2027 announced. Online applications open on 11 December 2026.</td>
+        <td><span class="pill">Released</span></td>
+      </tr>
+      <tr>
+        <td>11 Dec 2026</td>
+        <td>Application window opens. Apply online through the form on this website.</td>
+        <td><span class="pill live">Opening</span></td>
+      </tr>
+      <tr>
+        <td>21 Dec 2026</td>
+        <td>Last date for submission of applications (11:59 PM). No application will be accepted after this date.</td>
+        <td><span class="pill soon">Upcoming</span></td>
+      </tr>
+      <tr>
+        <td>28 Dec 2026</td>
+        <td>Admit cards released. Download using your application ID or roll number.</td>
+        <td><span class="pill soon">Upcoming</span></td>
+      </tr>
+      <tr>
+        <td>07 Jan 2027</td>
+        <td>Examination day &mdash; 2:00 PM to 4:00 PM. The exam link will be provided with the admit card.</td>
+        <td><span class="pill soon">Upcoming</span></td>
+      </tr>
+      <tr>
+        <td>20 Jan 2027</td>
+        <td>Results declared. Check your score using your roll number on the Results page.</td>
+        <td><span class="pill soon">Upcoming</span></td>
+      </tr>
+    </table>
+  </div>
+</section>
+
+<!-- ============ SYLLABUS ============ -->
+<section id="syllabus" class="alt">
+  <div class="wrap">
+    <h2>Syllabus &amp; Exam Pattern</h2>
+    <p class="sub">The question paper will be in <b>Hindi</b>. All questions are objective (multiple choice) with four options.</p>
+
+    <div class="grid" style="margin-bottom:24px">
+      <div class="card"><b>Total Questions</b><span>130</span></div>
+      <div class="card"><b>Total Marks</b><span>130</span></div>
+      <div class="card"><b>Duration</b><span>2 hours (2:00 &ndash; 4:00 PM)</span></div>
+      <div class="card"><b>Negative Marking</b><span>&minus;1 for every wrong answer</span></div>
+    </div>
+
+    <table>
+      <tr><th>Section</th><th>Subject</th><th>Questions</th></tr>
+      <tr><td>1</td><td>Constitution of India &mdash; making, features, Preamble, basic structure</td><td>30</td></tr>
+      <tr><td>2</td><td>Fundamental Rights, Fundamental Duties and Directive Principles</td><td>30</td></tr>
+      <tr><td>3</td><td>Governance &mdash; Parliament, Executive, Judiciary, Panchayati Raj</td><td>25</td></tr>
+      <tr><td>4</td><td>Civic Awareness &mdash; rights and responsibilities, RTI, elections, social issues</td><td>20</td></tr>
+      <tr><td>5</td><td>Current Affairs &mdash; national and international developments</td><td>25</td></tr>
+      <tr><td colspan="2"><b>Total</b></td><td><b>130</b></td></tr>
+    </table>
+
+    <p class="hint">Unattempted questions carry no penalty. One mark is awarded for every correct answer.</p>
+  </div>
+</section>
+
+<!-- ============ APPLY ============ -->
+<section id="apply">
+  <div class="wrap">
+    <h2>Apply Online</h2>
+    <p class="sub">Application window: <b>11 December 2026 to 21 December 2026</b>. There is no application fee at any stage.</p>
+
+    <!--
+      ================== HOW TO CONNECT THIS FORM ==================
+      1. Create a Google Form with the same fields as below.
+      2. Copy the form's ID from its link: docs.google.com/forms/d/e/FORM_ID/viewform
+      3. Open the live form, right-click > View page source, and search for "entry."
+         to find each field's entry ID.
+      4. Paste the FORM_ID into the action URL below, and replace each
+         entry.REPLACE_XXX name with the real entry ID.
+      5. Delete this comment when done.
+      ==============================================================
+    -->
+    <form id="applyForm"
+          action="https://docs.google.com/forms/d/e/REPLACE_FORM_ID/formResponse"
+          method="POST" target="_blank">
+
+      <div class="row">
+        <div class="field">
+          <label>Full Name <span class="req">*</span></label>
+          <input type="text" name="entry.REPLACE_NAME" required placeholder="As per school records">
+        </div>
+        <div class="field">
+          <label>Father's Name <span class="req">*</span></label>
+          <input type="text" name="entry.REPLACE_FATHER" required>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <label>Date of Birth <span class="req">*</span></label>
+          <input type="date" name="entry.REPLACE_DOB" required>
+        </div>
+        <div class="field">
+          <label>Gender <span class="req">*</span></label>
+          <select name="entry.REPLACE_GENDER" required>
+            <option value="">Select</option>
+            <option>Male</option><option>Female</option><option>Other</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <label>Mobile Number <span class="req">*</span></label>
+          <input type="tel" name="entry.REPLACE_MOBILE" pattern="[0-9]{10}" maxlength="10" required placeholder="10-digit number">
+        </div>
+        <div class="field">
+          <label>Email Address <span class="req">*</span></label>
+          <input type="email" name="entry.REPLACE_EMAIL" required>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <label>You are a <span class="req">*</span></label>
+          <select name="entry.REPLACE_TYPE" required>
+            <option value="">Select</option>
+            <option>School Student</option>
+            <option>College Student</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Class / Course <span class="req">*</span></label>
+          <input type="text" name="entry.REPLACE_CLASS" required placeholder="e.g. Class 12 / B.A. 1st year">
+        </div>
+      </div>
+
+      <div class="field">
+        <label>School / College Name <span class="req">*</span></label>
+        <input type="text" name="entry.REPLACE_INSTITUTE" required>
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <label>State <span class="req">*</span></label>
+          <input type="text" name="entry.REPLACE_STATE" required>
+        </div>
+        <div class="field">
+          <label>City / District <span class="req">*</span></label>
+          <input type="text" name="entry.REPLACE_CITY" required>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Category</label>
+        <select name="entry.REPLACE_CATEGORY">
+          <option value="">Select</option>
+          <option>General</option><option>OBC</option><option>SC</option>
+          <option>ST</option><option>EWS</option><option>Prefer not to say</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>Declaration <span class="req">*</span></label>
+        <label style="font-weight:400;font-size:14px;display:flex;gap:9px;align-items:flex-start">
+          <input type="checkbox" required style="width:auto;margin-top:4px">
+          <span>I declare that the information given above is true and correct. I understand that this is a free practice test and not an official government examination.</span>
+        </label>
+      </div>
+
+      <button type="submit">Submit Application</button>
+      <p class="hint">After submitting, note your application ID &mdash; it will also be sent to your registered email.</p>
+    </form>
+  </div>
+</section>
+
+<!-- ============ ADMIT CARD ============ -->
+<section id="admit" class="alt">
+  <div class="wrap">
+    <h2>Admit Card</h2>
+    <p class="sub">Admit cards will be released on <b>28 December 2026</b>.</p>
+    <div class="card">
+      <b>How to download</b>
+      <span>Enter your application ID or roll number. Your admit card will show your name, roll number, exam date and the exam link. Keep a screenshot or a printout with you on exam day.</span>
+    </div>
+    <p class="hint" style="margin-top:14px">The download link will be activated on 28 December 2026. The exam link will be printed on the admit card.</p>
+  </div>
+</section>
+
+<!-- ============ RESULTS ============ -->
+<section id="results">
+  <div class="wrap">
+    <h2>Results</h2>
+    <p class="sub">Results will be declared on <b>20 January 2027</b>. Enter your roll number to view your score.</p>
+
+    <div class="result-box">
+      <div class="field" style="margin-bottom:12px">
+        <label>Enter Roll Number</label>
+        <input type="text" id="rollInput" placeholder="e.g. CAT2027001">
+      </div>
+      <button type="button" onclick="checkResult()">Check Result</button>
+      <div id="resultOut"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section id="contact" class="alt">
+  <div class="wrap">
+    <h2>Contact</h2>
+    <p class="sub">For any query about the test, write to us.</p>
+    <div class="grid">
+      <div class="card"><b>Email</b><span>deepak0193838@gmail.com</span></div>
+      <div class="card"><b>Instagram</b><span>@your_instagram_handle</span></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="fbrand">
+      <img src="logo_monogram.png" alt="">
+      <b style="color:#12161e">Civic Awareness Test 2027</b>
+    </div>
+    <p class="note">This is a free practice test organised privately for students. It is not conducted by the Government of India, UPSC, any university or any examination authority, and it does not confer any admission, rank or appointment. No fee is charged at any stage.</p>
+    <p>&copy; 2026&ndash;27 Civic Awareness Test. All rights reserved.</p>
+  </div>
+</footer>
+
+<script>
+/* ============================================================
+   RESULTS DATA — edit after the exam.
+   Format:
+   "CAT2027001": { name: "Student Name", marks: 112, total: 130, rank: 5 },
+   ============================================================ */
+const RESULTS = {
+  // "CAT2027001": { name: "Demo Student", marks: 112, total: 130, rank: 5 }
+};
+
+function checkResult(){
+  const out = document.getElementById('resultOut');
+  const roll = (document.getElementById('rollInput').value || '').trim().toUpperCase();
+
+  if(!roll){
+    out.innerHTML = '<span class="no">Please enter your roll number.</span>';
+    return;
+  }
+
+  const rec = RESULTS[roll];
+  if(!rec){
+    out.innerHTML = '<span class="no">No record found for roll number ' + roll + '. Please check the number and try again.</span>';
+    return;
+  }
+
+  out.innerHTML =
+    '<div style="border:1px solid #e2e5ea;border-radius:10px;padding:16px;margin-top:6px">' +
+      '<div style="font-size:12px;color:#5c6472;letter-spacing:.08em;margin-bottom:6px">RESULT</div>' +
+      '<div style="font-size:18px;font-weight:800;margin-bottom:10px">' + rec.name + '</div>' +
+      '<table style="font-size:14.5px">' +
+        '<tr><td style="color:#5c6472">Roll Number</td><td><b>' + roll + '</b></td></tr>' +
+        '<tr><td style="color:#5c6472">Marks Obtained</td><td><b>' + rec.marks + ' / ' + rec.total + '</b></td></tr>' +
+        '<tr><td style="color:#5c6472">Rank</td><td><b>' + rec.rank + '</b></td></tr>' +
+        '<tr><td style="color:#5c6472">Status</td><td><span class="ok">Appeared</span></td></tr>' +
+      '</table>' +
+      '<p style="font-size:12.5px;color:#5c6472;margin:12px 0 0">Your participation certificate will be sent to your registered email.</p>' +
+    '</div>';
+}
+</script>
+
+</body>
+</html>
